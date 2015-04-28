@@ -1,0 +1,175 @@
+###所有访问链接均需要带有签名（sign），时间戳（timestamp: unix 时间戳），请求客户端（client）
+
+####签名算法：
+
+* 首先项目需要配置 token 
+* 把除了sign以外的所有请求的参数转换成 "key=value" 这样的字符串， 例如 {order_id: 33}转换为"order_id=33"
+* 把所有的参数字符串进行字母顺序排列，并且用 & 符号链接
+* 把 请求的path+?+上面得到的参数字符串+token进行md5混淆并转为小写
+* 把混淆的结果作为sign参数的值一起传过来
+
+例如：假设token 为1122， 并发起这样一个 post 请求：
+
+    http://oa_support.edaixi.com/api/v1/messages/send
+
+参数：
+
+    { 
+      "courier_id":"22",
+      "msg_content":"content",
+      "msg_title":"title",
+      "msg_type":"ticket",
+      "timestamp":"1430142694",
+      "client":"oa"
+    }
+
+那么计算出的参数字符串结果为：
+
+    "client=oa&courier_id=22&msg_content=content&msg_title=title&msg_type=ticket&timestamp=1430142694"
+
+md5加密的整个字符串为
+
+    "/api/v1/messages/send? client=oa&courier_id=22&msg_content=content&msg_title=title&msg_type=ticket&timestamp=14301426941122"
+
+签名结果为
+
+    faf896503a5db333d2d0065491818a01
+
+注意后面的  1122  是本地存储的token
+
+最终请求的参数应为
+
+    http://oa_support.edaixi.com/api/v1/messages/send
+
+参数：
+
+    {
+      "courier_id":"22",
+      "msg_content":"content",
+      "msg_title":"title",
+      "msg_type":"ticket",
+      "timestamp":"1430142694",
+      "client":"oa"，
+      "sign":"faf896503a5db333d2d0065491818a01"
+    }
+
+###接口返回类型：
+
+分为成功和失败：
+
+####成功：
+
+    {
+      "ret": true,
+      "data": {
+        "courier_id": "22",
+    }}
+
+####失败：
+    {"ret": false,
+      "error_msg": {
+      "user not found"
+    }}
+
+###人员接口：
+分为创建接口，更新接口，禁用以及重新启用接口
+
+####创建接口:
+
+    post /api/v1/users/create_user
+
+参数：
+
+    requires :name, type:String  
+    requires :email, type:String  
+    requires :login, type:String       （登录名）
+    requires :department, type:String  （部门）
+    requires :tel, type:String           
+    requires :password, type:String
+    requires :position, type:String    （职级）
+    requires :cities, type:String      （负责城市）
+
+####更新接口：
+
+  post /api/v1/users/id/从接口返回的id/update
+
+参数：
+
+    optional :name, type:String
+    optional :email, type:String
+    optional :login, type:String
+    optional :department, type:String
+    optional :tel, type:String
+    optional :password, type:String
+
+####禁用接口：
+
+    post /api/v1/users/id/从接口返回的id/close
+
+####重新启用接口：
+
+    post /api/v1/users/id/从接口返回的id/reopen
+
+
+####消息接口：
+
+    post /api/v1/messages/send
+
+参数：
+
+    requires :courier_id, type:String
+    requires :msg_content, type:String
+    requires :msg_title, type:String
+    requires :msg_type, type:String
+
+其中
+
+  工单消息 msg_type 为 oa_ticket
+  支付消息 msg_type 为 oa_payment
+
+####快递员信息获取接口
+
+    get /api/v1/couriers/get_by_id
+
+参数： 
+
+    requires :id, type:String
+
+###订单信息接口
+
+####id 获取订单：
+
+    get /api/v1/orders/get_by_id
+
+参数： 
+
+    requires :id, type:String
+
+####order_sn获取订单：
+
+    get /api/v1/orders/get_by_id
+
+参数：
+
+    requires :order_sn, type:String
+
+
+####订单接口返回值：
+
+    :id, 
+    :status_delivery, （订单状态）
+    :jiagongdian_id,  （加工店id）
+    :courier_qu,      （取件快递员id）
+    :courier_song,    （送件快递员id）
+    :pay_status,      （支付状态）
+    :url               (订单展示原始链接，需要配合其他参数才能访问)
+
+###订单展示链接： 
+ 
+从订单接口获取到的url基础上，需要加入 timestamp， 访问人的 worker_id, client 以及签名才能正常访问，签名算法同前
+
+
+
+  
+  
+  
