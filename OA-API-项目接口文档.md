@@ -14,7 +14,7 @@
 
 参数：
 
-    { 
+    {
       "courier_id":"22",
       "msg_content":"content",
       "msg_title":"title",
@@ -80,11 +80,11 @@ md5加密的整个字符串为
 
 参数：
 
-    requires :name, type:String  
-    requires :email, type:String  
+    requires :name, type:String
+    requires :email, type:String
     requires :login, type:String       （登录名）
     requires :department, type:String  （部门）
-    requires :tel, type:String           
+    requires :tel, type:String
     requires :password, type:String
     requires :position, type:String    （职级）
     requires :cities, type:String      （负责城市）
@@ -131,7 +131,7 @@ md5加密的整个字符串为
 
     get /api/v1/couriers/get_by_id
 
-参数： 
+参数：
 
     requires :id, type:String
 
@@ -141,7 +141,7 @@ md5加密的整个字符串为
 
     get /api/v1/orders/get_by_id
 
-参数： 
+参数：
 
     requires :id, type:String
 
@@ -156,7 +156,7 @@ md5加密的整个字符串为
 
 ####订单接口返回值：
 
-    :id, 
+    :id,
     :status_delivery, （订单状态）
     :jiagongdian_id,  （加工店id）
     :courier_qu,      （取件快递员id）
@@ -164,12 +164,58 @@ md5加密的整个字符串为
     :pay_status,      （支付状态）
     :url               (订单展示原始链接，需要配合其他参数才能访问)
 
-###订单展示链接： 
- 
+###订单展示链接：
+
+### 部门接口
+
+#### 创建部门
+
+    post /api/v1/departments
+
+参数：
+
+    requires :title （名称）
+    requires :tel （电话）
+    requires :city （城市）
+    requires :area （区域）
+    requires :address （地址）
+    requires :is_show （是否显示）
+    requires :department_id （部门类型id）
+    optional :mobile （备用电话）
+    optional :lat （经度）
+    optional :lng （纬度）
+    optional :usertel （负责人电话）
+    optional :total （产能）
+
+其中部门类型id和城市需要从其他接口获得
+
+#### 更新部门
+
+    post /api/v1/departments/update
+
+参数：
+
+    requires :id (返回的id)
+    optional :title
+    optional :tel
+    optional :city
+    optional :area
+    optional :address
+    optional :is_show
+    optional :department_id
+    optional :mobile
+    optional :lat
+    optional :lng
+    optional :usertel
+    optional :total
+    optional :outlet_type
+
+
+
 从订单接口获取到的url基础上，需要加入 timestamp， 访问人的 worker_id, client 以及签名才能正常访问，签名算法同前
 
 
 
-  
-  
-  
+
+
+
