@@ -210,6 +210,48 @@ md5加密的整个字符串为
     optional :total
     optional :outlet_type
 
+### 部门类型
+
+#### 创建部门类型
+
+    post /api/v1/prefixes
+
+参数：
+
+    requires: name (名称)
+    requires: prefix （部门类型缩写）
+    requires: city_id (城市id)
+
+#### 查询部门类型（id）
+
+    get /api/v1/prefixes/get_by_id
+
+参数：
+    requires: id
+
+返回值：
+
+    {
+    "ret": true,
+    "data": [
+        {
+        "id": 1,
+        "name": "部门类型",
+        "prefix": "ASW",
+        "city_id": 1
+        }
+      ]
+    }
+
+#### 查询部门类型（name）
+
+    get /api/v1/prefixes/get_by_name
+
+参数：
+    requires: name
+
+返回值同使用id查询
+
 
 
 从订单接口获取到的url基础上，需要加入 timestamp， 访问人的 worker_id, client 以及签名才能正常访问，签名算法同前
