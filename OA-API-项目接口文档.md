@@ -180,14 +180,14 @@ md5加密的整个字符串为
     requires :area （区域）
     requires :address （地址）
     requires :is_show （是否显示）
-    requires :department_id （部门类型id）
+    optional :department_id （部门类型id）
     optional :mobile （备用电话）
     optional :lat （经度）
     optional :lng （纬度）
     optional :usertel （负责人电话）
     optional :total （产能）
 
-其中部门类型id和城市需要从其他接口获得
+其中部门类型id和城市需要从其他接口获得,department_id不传，不会写入数据库
 
 #### 更新部门
 
@@ -245,10 +245,11 @@ md5加密的整个字符串为
 
 #### 查询部门类型（name）
 
-    get /api/v1/prefixes/get_by_name
+    get /api/v1/prefixes/by_city_and_name
 
 参数：
     requires: name
+    requires: city_id
 
 返回值同使用id查询
 
