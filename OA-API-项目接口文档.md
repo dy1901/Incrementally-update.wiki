@@ -220,7 +220,7 @@ md5加密的整个字符串为
 
     requires: name (名称)
     requires: prefix （部门类型缩写）
-    requires: city_id (城市id)
+    requires: cityname (城市名称（例如：北京）)
 
 #### 查询部门类型（id）
 
