@@ -96,6 +96,7 @@ md5加密的整个字符串为
 参数：
 
     optional :name, type:String
+    requires :id, type:String
     optional :email, type:String
     optional :login, type:String
     optional :department, type:String
