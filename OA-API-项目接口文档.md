@@ -148,7 +148,7 @@ md5加密的整个字符串为
 
 ####order_sn获取订单：
 
-    get /api/v1/orders/get_by_id
+    get /api/v1/orders/get_by_order_sn
 
 参数：
 
