@@ -160,8 +160,15 @@ md5加密的整个字符串为
     :id,
     :status_delivery, （订单状态）
     :jiagongdian_id,  （加工店id）
-    :courier_qu,      （取件快递员id）
-    :courier_song,    （送件快递员id）
+    :jiagongdian,      (加工店名称)
+    :courier_qu_id,      （取件快递员id）
+    :courier_qu,      （取件快递员）
+    :courier_song,    （送件快递员）
+    :courier_song_id,    （送件快递员id）
+    :zhandian_id,     (服务站点id)
+    :zhandian,     (服务站点名称)
+    :xiaoe_yizhan_id,     (小e驿站id)
+    :xiaoe_yizhan,     (小e驿站名称)
     :pay_status,      （支付状态）
     :url               (订单展示原始链接，需要配合其他参数才能访问)
 
@@ -257,7 +264,6 @@ md5加密的整个字符串为
 
 
 从订单接口获取到的url基础上，需要加入 timestamp， 访问人的 worker_id, client 以及签名才能正常访问，签名算法同前
-
 
 
 
