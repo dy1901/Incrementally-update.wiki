@@ -121,6 +121,7 @@ md5加密的整个字符串为
     requires :courier_id, type:String
     requires :msg_content, type:String
     requires :msg_title, type:String
+    requires :msg_url, type:String
     requires :msg_type, type:String
 
 其中
