@@ -263,10 +263,36 @@ md5加密的整个字符串为
 返回值同使用id查询
 
 
+### 获取城市列表
+ 
+  get /api/v1/cities/get_all
+
+参数: 正常的签名参数
+返回值：
+
 
 从订单接口获取到的url基础上，需要加入 timestamp， 访问人的 worker_id, client 以及签名才能正常访问，签名算法同前
 
 
-
-
-
+    
+    {
+      "ret": true,
+      "data": [
+        {
+          "id": 1,
+          "name": "北京",
+          "is_show": true,
+          "zip_code": "0010"
+        },
+        {
+          "id": 2,
+          "name": "上海",
+          "is_show": true,
+          "zip_code": "0021"
+        },
+        {
+          "id": 3,
+          "name": "深圳",
+          "is_show": true,
+          "zip_code": "0755"
+        }
