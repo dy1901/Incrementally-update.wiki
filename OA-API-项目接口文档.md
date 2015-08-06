@@ -175,7 +175,8 @@ md5加密的整个字符串为
     :pay_status,      （支付状态）
     :url               (订单展示原始链接，需要配合其他参数才能访问)
     :remark 备注
-    （以下参数返洗单才有）
+    :is_fanxidan 是否是返洗单()
+    （is_fanxidan == ture 以下参数返洗单才有）
     :original_id (原定单id)
     :original_city
     :original_category_id
