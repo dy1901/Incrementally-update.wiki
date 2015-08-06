@@ -159,6 +159,8 @@ md5加密的整个字符串为
 ####订单接口返回值：
 
     :id,
+    :city  城市
+    :category 品类
     :status_delivery, （订单状态）
     :jiagongdian_id,  （加工店id）
     :jiagongdian,      (加工店名称)
@@ -172,7 +174,14 @@ md5加密的整个字符串为
     :xiaoe_yizhan,     (小e驿站名称)
     :pay_status,      （支付状态）
     :url               (订单展示原始链接，需要配合其他参数才能访问)
-
+    （以下参数返洗单才有）
+    :original_id (原定单id)
+    :original_city
+    :original_category_id
+    :original_category
+    :original_jiagongdian_id
+    :original_jiagongdian
+    :original_url
 ###订单展示链接：
 
 ### 部门接口
