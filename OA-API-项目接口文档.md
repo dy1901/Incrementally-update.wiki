@@ -173,12 +173,14 @@ md5加密的整个字符串为
     :xiaoe_yizhan_id,     (小e驿站id)
     :xiaoe_yizhan,     (小e驿站名称)
     :pay_status,      （支付状态）
+    :ordersn, (订单号)
     :url               (订单展示原始链接，需要配合其他参数才能访问)
     :remark 备注
     :is_fanxidan 是否是返洗单()
     （is_fanxidan == ture 以下参数返洗单才有）
     :original_id (原定单id)
     :original_city
+    :original_ordersn 原订单号
     :original_category_id
     :original_category
     :original_jiagongdian_id
