@@ -161,6 +161,8 @@ md5加密的整个字符串为
     :id,
     :city  城市
     :category 品类
+    :tel 用户电话
+    :username 订单用户姓名
     :status_delivery, （订单状态）
     :jiagongdian_id,  （加工店id）
     :jiagongdian,      (加工店名称)
